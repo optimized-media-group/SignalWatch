@@ -238,8 +238,13 @@ In PowerShell, run `Get-FileHash .\OMGSignalWatch.exe` and compare it with:
 
 ## License and disclaimer
 
-SignalWatch is free to use. It is provided "AS IS", without warranty of any kind. Do not rely on it
-as the only safeguard for life-safety, emergency-alerting or other critical systems.
+SignalWatch is free to use. It is distributed under the [End User License Agreement](LICENSE.txt).
+
+**The software is provided "AS IS", without warranty of any kind.** To the maximum extent permitted
+by law, Optimized Media Group LLC is not liable for any damages arising from its use, and by
+using it you agree to indemnify Optimized Media Group LLC against claims arising from your use.
+It is not intended for life-safety, emergency-alerting or other critical systems. Please read the
+[full terms](LICENSE.txt) before using it.
 
 ---
 

@@ -8,6 +8,8 @@ Free for Windows, one `.exe`, nothing to install.
 **[⬇ OMG SignalWatch 1.0.0](https://github.com/optimized-media-group/SignalWatch/releases/download/v1.0.0/OMGSignalWatch.exe)** (Windows 10/11, 64-bit).
 All versions are on the [Releases](https://github.com/optimized-media-group/SignalWatch/releases) page.
 
+**[User manual (PDF)](docs/SignalWatch-Manual.pdf)**
+
 The program is code-signed by **Optimized Media Group LLC** (EV certificate).
 
 ## What it does
@@ -57,6 +59,8 @@ This is the main screen — one row per enabled channel, showing:
 - **Status**: `OK`, `SILENCE IN Ns` (counting down before an alarm fires),
   `SILENCE`, `RECOVER IN Ns` (counting down before it clears), or
   `OFFLINE` (no packets arriving at all for that stream).
+  **`OFFLINE` does not send an alert.** If a source loses power or a cable is
+  pulled, it shows on screen only.
 - **Last Alarm** — timestamp of the most recent silence event for that
   channel.
 
@@ -64,8 +68,9 @@ This is the main screen — one row per enabled channel, showing:
 channel without affecting monitoring itself.
 
 The **Console** panel at the bottom logs everything the app does —
-connections, alerts sent, errors, config saves. If something isn't working
-(a notification not firing, monitoring not starting), check here first.
+connections, alerts, errors, config saves. If something isn't working,
+check here first. Of the alert services, only Discord reports a failed send
+here; email, Telegram, Pushover and Slack fail without a message.
 
 The **▶ START MONITORING / ■ STOP MONITORING** button and the **MQTT** /
 **INFLUX** status dots live in the top bar and are visible from every tab.
@@ -196,7 +201,8 @@ every service you've turned on.
 Once anything is configured, use **🔔 Test Notifications** to send a test
 alert through every enabled service at once, without waiting for an actual
 silence event — the fastest way to confirm each integration actually
-works. Check the Console log on the Live Status tab if one doesn't arrive.
+works. Check that a message arrives on each one, because only Discord
+reports a failed send in the Console.
 
 ---
 
@@ -217,8 +223,9 @@ Shows the app version and company info/links.
   receiving that traffic. Windows Firewall may also need to allow the app
   through on first run — allow it when prompted.
 - **A notification isn't arriving** — use **Test Notifications** on the
-  Global Settings tab and watch the Console log for an error from that
-  specific service (wrong token, wrong webhook URL, etc.).
+  Global Settings tab, then check that service's token, webhook URL or
+  password. Only Discord errors appear in the Console log; the other
+  services fail without a message.
 - **The app won't even open (no window, no error)** — this is a graphics
   driver issue, most common when running on a VM without GPU
   acceleration. Put the software OpenGL files from
